@@ -788,69 +788,9 @@ svg.fi-icon,
     }
 }
 
-/* The list of servers is searched from the header, as QuackVault is, and has no filter worth its room: the row that
-   held them goes. */
+/* The list of servers, without the row Filament puts over a list for its search and filters. */
 .fi-panel-app .fi-resource-list-records-page .fi-ta-header-ctn {
     display: none;
-}
-
-/* No search in the header for now. */
-.fi-topbar .fi-global-search-ctn,
-.fi-topbar .fi-global-search,
-.fi-topbar-end > :has(> [x-data*="globalSearchModal"]),
-.fi-topbar-end > :has(.fi-global-search-modal-trigger) {
-    display: none;
-}
-
-/* The search in the header: in its middle, as on QuackVault, 22rem wide on the layer's fill, with its key beside the
-   words. */
-@media (min-width: 66rem) {
-    .fi-topbar .fi-global-search {
-        position: absolute;
-        left: 50%;
-        width: 22rem;
-        transform: translateX(-50%);
-    }
-}
-
-.fi-topbar .fi-global-search-field {
-    width: 100%;
-
-    & .fi-input-wrp {
-        height: 3rem;
-        background: #262626;
-    }
-
-    & .fi-input-wrp-prefix {
-        display: flex;
-        padding-inline: 0.75rem 0;
-        color: #c6c6c6;
-    }
-
-    & .fi-input-wrp-prefix .fi-icon {
-        width: 1rem;
-        height: 1rem;
-    }
-
-    & .fi-input {
-        padding-block: 0.75rem;
-        padding-inline-start: 0.75rem;
-        font-size: 1rem;
-        line-height: 1.5rem;
-        letter-spacing: 0;
-    }
-
-    & .fi-input::placeholder {
-        color: #c6c6c6;
-    }
-
-    & .fi-input-wrp-suffix {
-        padding-inline-end: 1rem;
-        color: #a8a8a8;
-        font-family: var(--mono-font-family, "IBM Plex Mono"), monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.32px;
-    }
 }
 
 .fi-ta-table > thead > tr {
