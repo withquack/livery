@@ -1,0 +1,20 @@
+{
+    "id": "livery",
+    "name": "Livery",
+    "author": "QuackHost",
+    "version": "1.0.0",
+    "description": "QuackPlane's colours, type and shapes.",
+    "category": "theme",
+    "url": "https://livery.quack.host",
+    "update_url": null,
+    "namespace": "QuackHost\\Livery",
+    "class": "LiveryTheme",
+    "panels": null,
+    "panel_version": null,
+    "api_version": 1,
+    "composer_packages": null,
+    "meta": {
+        "status": "enabled",
+        "status_message": null
+    }
+}

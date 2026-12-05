@@ -1,0 +1,12 @@
+# Dependencies
+.local/
+
+# Build output
+plugins/livery/resources/art/
+plugins/livery/resources/goose.svg
+
+# Editors and systems
+.idea/
+*.iml
+.vscode/
+.DS_Store

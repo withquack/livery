@@ -1,0 +1,3201 @@
+/*
+ * QuackPlane on Pelican. Its header, colours, type and goose are the family's (design.md, land's src/styles/global.css
+ * and src/components); its working pages are as dense as the drawing of QuackPlane (plane/plane-app.astro in land),
+ * which is the spec for the real one: an application, more useful than a site to read. Its login page, the door in
+ * from the family's sites, keeps their scale. What Filament's own settings can say is in LiveryTheme.php.
+ *
+ * This loads after Pelican's styles, whose rules all sit in cascade layers, so a plain rule here wins without
+ * !important.
+ */
+@import "@fontsource/ibm-plex-sans/300.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+:root {
+    /* Square corners. A tag, a switch and a dot stay round: rounded-full is not one of these. */
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-3xl: 0;
+    --radius-4xl: 0;
+    /* Carbon's primary text is #f4f4f4, not white. */
+    --color-white: #f4f4f4;
+    /* The header is a 48px strip. */
+    --topbar-height: 3rem;
+    /* A colour change takes 70ms, on ease-productive. */
+    --default-transition-duration: 70ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0, 0.38, 0.9);
+    /* Plex in light, regular and semibold only: Filament's medium is set as regular and its bold as semibold, and
+       nothing is tracked tight. Semibold is kept for small titles. */
+    --font-weight-medium: 400;
+    --font-weight-bold: 600;
+    --font-weight-extrabold: 600;
+    --font-weight-black: 600;
+    --tracking-tight: 0;
+    --tracking-tighter: 0;
+    /* The page's side margin, as land's shell: 16px, 32px from 672px, 40px from 1584px. */
+    --lv-margin: 1rem;
+    /* The room above a title under the header, as land's page-top. */
+    --lv-page-top: 1rem;
+}
+
+@media (min-width: 42rem) {
+    :root {
+        --lv-margin: 2rem;
+    }
+}
+
+@media (min-width: 66rem) {
+    :root {
+        --lv-page-top: 0.75rem;
+    }
+}
+
+@media (min-width: 82rem) {
+    :root {
+        --lv-page-top: 0.625rem;
+    }
+}
+
+@media (min-width: 99rem) {
+    :root {
+        --lv-margin: 2.5rem;
+    }
+}
+
+/* Interface text is Carbon's body-01: 14px on 20px, tracked 0.16px. Filament sets its header's height on the body, so
+   the 48px is said there too, or the list down the left sticks 64px down on a long page. */
+.fi-body {
+    --topbar-height: 3rem;
+    letter-spacing: 0.16px;
+}
+
+::selection {
+    background: #ff9c20;
+    color: #161616;
+}
+
+/* Interface icons are drawn with thin lines, as Carbon's are. */
+svg.fi-icon,
+.fi-icon > svg {
+    stroke-width: 1.25;
+}
+
+/* Focus is a 2px white outline, drawn inside the edge of bars, rows, buttons and fields. */
+.fi-body :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.lv-item:focus-visible,
+.lv-corner :focus-visible,
+.fi-sidebar :focus-visible,
+.fi-btn:focus-visible,
+.fi-dropdown-list-item:focus-visible,
+.fi-tabs-item:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Pelican's footer, a copyright line and a link to its team, gives the reader nothing to act on. */
+.fi-main-ctn > footer,
+.fi-simple-layout > footer {
+    display: none;
+}
+
+/* The page is there from the first frame. Filament keeps it transparent until Alpine starts on it, a fifth of a second
+   into every page drawn anew, so each one opened on the list down the left alone, with the page and the corner coming
+   in after. Nothing in it waits on that here: the list beside it is never folded, so it stands where it will stay. */
+.fi-body .fi-main-ctn {
+    opacity: 1;
+    transition: none;
+}
+
+/* ---- The corner ------------------------------------------------------------------------------------------------
+ * quack.host keeps its way home and its Log in button at the far end of its header. Once logged in, QuackPlane keeps
+ * them in the page's top right corner: Fly home, then the account, in a strip 48px tall level with the goose and the
+ * name at the top of the list down the left, the account flush with the window's far edge, as in the login page's
+ * header, so both sit at the same pixels. No line under it. Each item is set in 16px and takes the layer's fill while
+ * pointed at.
+ *
+ * QuackPlane is a tool, not a page to read, so unlike quack.host's header and QuackVault's shell it is not held to
+ * 99rem and centred: the list stays against the window's left edge, where it is easiest to reach, at every width. */
+
+.lv-corner {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    width: 100%;
+    height: 3rem;
+}
+
+.lv-corner .fi-dropdown,
+.lv-corner .fi-dropdown-trigger {
+    display: flex;
+    align-items: stretch;
+}
+
+.lv-item,
+.lv-corner .fi-user-menu-trigger {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 3rem;
+    margin: 0;
+    padding-inline: 0.75rem;
+    color: #f4f4f4;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.lv-item:is(a, button):hover,
+.lv-corner .fi-user-menu-trigger:hover,
+.lv-corner .fi-dropdown-trigger[aria-expanded="true"] .fi-user-menu-trigger {
+    background: #262626;
+}
+
+/* On a server's pages, "/ Goose Island" after the goose and the name, in the same 16px, the name cut short with an
+   ellipsis where the list is too narrow for it. */
+.fi-sidebar-header:has(.lv-crumb-server) {
+    align-items: center;
+    min-width: 0;
+
+    & .fi-sidebar-header-logo-ctn > a {
+        padding-inline-end: 0.5rem;
+    }
+}
+
+.lv-crumb {
+    flex: none;
+    color: #6f6f6f;
+    font-size: 1rem;
+}
+
+.lv-crumb-server {
+    display: block;
+    min-width: 0;
+    height: 3rem;
+    padding-inline: 0.5rem;
+    line-height: 3rem;
+    overflow: hidden;
+    color: #f4f4f4;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        background: #262626;
+    }
+}
+
+/* A server's name has room for all of its 32 characters. Beside a list down the left it runs on past the list's
+   17.5rem into the top bar, whose near end is empty, stopping 18rem short of the window's far edge, clear of Fly home
+   and the account; the ellipsis stays for a name wider than that. */
+@media (min-width: 64rem) {
+    .fi-sidebar:has(.lv-crumb-server),
+    .fi-sidebar-header-ctn:has(.lv-crumb-server) {
+        overflow: visible;
+    }
+
+    .fi-sidebar-header:has(.lv-crumb-server) {
+        width: max-content;
+        max-width: calc(100vw - 18rem);
+    }
+}
+
+/* Where the list is a drawer, opened from the corner's row, the name has a row of its own under the goose and the
+   name, as long as the drawer is wide, 40px tall as the rows under it; a name wider than that goes on to a second
+   line, not cut short. The "/" stays at the end of the goose's row, "QuackPlane /", so the path still reads on. */
+@media (max-width: 63.99rem) {
+    .fi-sidebar-header:has(.lv-crumb-server) {
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .lv-crumb-server {
+        flex-basis: 100%;
+        height: auto;
+        min-height: 2.5rem;
+        padding: 0.5rem 0.75rem;
+        line-height: 1.5rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* The way into the drawer: a 48px tile at the near end of the corner's row, level with Fly home and the account,
+       where Filament gives it a row of its own over them. */
+    .fi-layout-sidebar-toggle-btn-ctn {
+        position: absolute;
+        top: env(safe-area-inset-top, 0px);
+        left: 0;
+        z-index: 10;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+    }
+
+    .fi-layout-sidebar-toggle-btn {
+        width: 3rem;
+        height: 3rem;
+        margin: 0;
+        border-radius: 0;
+        color: #f4f4f4;
+        transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+        &:hover {
+            background: #262626;
+        }
+    }
+}
+
+/* The goose and the name. */
+.lv-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #f4f4f4;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+}
+
+.lv-brand > svg {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+/* "Fly home": the words, then GooseQuack in flight on a tile of sky. Pointed at, the wings come down. Below 1056px
+   the tile stands alone, 8px clear on each side, as the family's other lone tiles. */
+.lv-fly {
+    gap: 0.75rem;
+    padding-inline: 0.5rem;
+
+    & > svg {
+        flex: none;
+    }
+}
+
+.lv-fly-words {
+    display: none;
+}
+
+@media (min-width: 66rem) {
+    .lv-fly {
+        padding-inline-start: 0.75rem;
+    }
+
+    .lv-fly-words {
+        display: inline;
+    }
+}
+
+.lv-fly .lv-down,
+.lv-fly:hover .lv-up,
+.lv-fly:focus-visible .lv-up {
+    visibility: hidden;
+}
+
+.lv-fly:hover .lv-down,
+.lv-fly:focus-visible .lv-down {
+    visibility: visible;
+}
+
+/* The account, as quack.host's Log in button: the person's name, then GooseQuack looking at them on gold, 32px.
+   Pointed at, or with its menu open, the goose opens its bill. On a narrow screen the goose stands alone. */
+.lv-corner .lv-account {
+    gap: 0.75rem;
+    padding-inline: 0.5rem;
+
+    & > svg {
+        flex: none;
+    }
+}
+
+.lv-account-name {
+    display: none;
+}
+
+@media (min-width: 42rem) {
+    .lv-corner .lv-account {
+        padding-inline-start: 0.75rem;
+    }
+
+    .lv-account-name {
+        display: inline;
+    }
+}
+
+.lv-account .lv-lower {
+    transition: transform 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.lv-account:hover .lv-lower,
+.lv-account:focus-visible .lv-lower,
+.fi-dropdown-trigger[aria-expanded="true"] .lv-account .lv-lower {
+    transform: translateY(1px);
+}
+
+/* ---- The list of pages ------------------------------------------------------------------------------------------
+ * As QuackVault's and the design site's: down the left on the page's own background, straight under the goose and the
+ * name and level with the page's top, rows 40px tall whose words stand under the goose, 12px in, as the header's. A group's
+ * title is small print over its rows. The page the reader is on keeps the lighter fill with a 1px orange rail down its
+ * left edge, and its weight stays its neighbours', as design.md has it. */
+
+.fi-sidebar {
+    background: #161616;
+    box-shadow: none;
+}
+
+.fi-main-sidebar {
+    border: 0;
+}
+
+/* At its top, the goose and the name, as at the near end of quack.host's header: 48px tall, leading home. */
+.fi-sidebar-header {
+    display: flex;
+    justify-content: flex-start;
+    height: 3rem;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* As wide as the goose and the name, as on the login page and quack.host, so it is lit the same when pointed at. */
+.fi-sidebar-header-logo-ctn {
+    flex: none;
+}
+
+.fi-sidebar-header-logo-ctn > a {
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding-inline: 0.75rem;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        background: #262626;
+    }
+}
+
+.fi-sidebar .fi-logo {
+    height: auto !important;
+    margin: 0;
+}
+
+.fi-sidebar-close-collapse-sidebar-btn,
+.fi-sidebar-open-collapse-sidebar-btn {
+    display: none;
+}
+
+.fi-sidebar-nav {
+    gap: 1rem;
+    padding: calc(var(--lv-page-top) + 0.5rem) 0 2rem;
+}
+
+.fi-sidebar-nav-groups {
+    gap: 1rem;
+    margin-inline: 0;
+}
+
+/* The admin list's search, over its rows: a field straight on the page, so on the layer's fill, as wide as the rows,
+   its words 12px in where theirs stand. It keeps the room the rows keep for the list's scrollbar (scrollbar-gutter,
+   which takes overflow to work); its results open in a window of their own, which that overflow does not reach.
+   Filament's line under it goes: fills, not lines. */
+.fi-sidebar-header-controls {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+
+    &::after {
+        display: none;
+    }
+}
+
+.fi-sidebar .fi-global-search-ctn {
+    margin: 0.5rem 0 0;
+}
+
+.fi-sidebar .fi-global-search-field .fi-input-wrp {
+    background: #262626;
+
+    & .fi-input {
+        padding-inline: 0.75rem;
+    }
+}
+
+.fi-sidebar-group-btn {
+    min-height: 2rem;
+    margin: 0;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+}
+
+.fi-sidebar-group-label {
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.fi-sidebar-group-items {
+    gap: 0;
+}
+
+.fi-sidebar-item-btn {
+    gap: 0.75rem;
+    height: 2.5rem;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0.75rem;
+}
+
+.fi-sidebar-item-label {
+    color: #c6c6c6;
+    font-weight: 400;
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover {
+    background: #262626;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: #262626;
+    box-shadow: inset 1px 0 0 #ff9c20;
+
+    & > .fi-sidebar-item-label {
+        color: #f4f4f4;
+        font-weight: 400;
+    }
+}
+
+/* A group's rows stand as every other row does: no dotted line down their side, and no way to fold a list so short. */
+.fi-sidebar-item-grouped-border,
+.fi-sidebar-group-collapse-btn {
+    display: none;
+}
+
+/* Rows are words, without Pelican's pictures, from the first frame: not only once Alpine has marked the list open
+   (fi-sidebar-open), which on every page drawn anew came a fifth of a second late, the pictures showing until then and
+   the words jumping 36px left. The list is never folded to pictures alone here (its fold buttons are hidden above). */
+.fi-sidebar-item-btn > .fi-sidebar-item-icon,
+.fi-sidebar-item-btn > .fi-icon {
+    display: none;
+}
+
+/* ---- The page ----------------------------------------------------------------------------------------------------
+ * land's shell, 1584px wide at most, with the grid's side margins. The title in light at 32px, close under the header,
+ * the line under it in small print, and the page's boxes 24px under that and 16px apart. */
+
+.fi-main {
+    max-width: 99rem;
+    padding-inline: var(--lv-margin);
+}
+
+.fi-page-header-main-ctn {
+    row-gap: 1.5rem;
+    padding-top: calc(var(--lv-page-top) + 0.5rem);
+    padding-bottom: 3rem;
+}
+
+/* Level with its buttons where it stands beside them (Filament's own sm:items-center); over them, on a phone, it keeps to
+   the left edge as every other line does. Centred there, the server's head slid sideways whenever its state grew
+   ("Running (1h 28m)"). */
+.fi-header {
+    align-items: stretch;
+}
+
+@media (min-width: 40rem) {
+    .fi-header {
+        align-items: center;
+    }
+}
+
+/* Where the list down the left marks the page the reader is on, the page does not name itself again, as the design
+   site's section pages: the title is kept for screen readers only. Its buttons stay. */
+.fi-body:has(.fi-main-sidebar) .fi-header-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.fi-body:has(.fi-main-sidebar) .fi-header:not(:has(.fi-header-actions-ctn, .lv-server-head)) {
+    display: none;
+}
+
+/* But a thing's own page on the admin side, an egg or a node, says which one it is ("Paper"), or that it is a new one
+   ("New Egg"): the list down the left marks only the list it came from. */
+.fi-panel-admin :is(.fi-resource-edit-record-page, .fi-resource-view-record-page, .fi-resource-create-record-page) {
+    & .fi-header {
+        display: flex;
+    }
+
+    & .fi-header-heading {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
+    }
+}
+
+/* Delete, among a page's buttons (Words::page): gray words, red when pointed at, as a row's Delete. */
+.fi-btn.lv-danger:hover {
+    color: #fa4d56;
+}
+
+
+
+.fi-header-heading {
+    color: #f4f4f4;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 2.5rem;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+.fi-header-subheading {
+    margin-top: 0.25rem;
+    color: #c6c6c6;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.fi-page-content,
+.fi-page-main,
+.fi-sc-has-gap:has(> * > .fi-wi-widget) {
+    gap: 1rem;
+}
+
+/* ---- Surfaces ----------------------------------------------------------------------------------------------------
+ * A box is told from the page by its fill, one layer lighter, with no line round it or inside it, and 16px of room
+ * inside it, 24px from 1056px. Its title is a title in dense interface: 14px semibold. No picture beside it. */
+
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-modal-window,
+.fi-fo-repeater-item,
+.fi-in-repeatable-item,
+.fi-sc-tabs.fi-contained {
+    background: #262626;
+    box-shadow: none;
+}
+
+.fi-section-header {
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.fi-section-content-ctn {
+    border-top: 0;
+}
+
+.fi-section.fi-section-not-contained > .fi-section-header,
+.fi-section.fi-section-not-contained > .fi-section-content-ctn > .fi-section-content {
+    padding-inline: 0;
+}
+
+.fi-section-content {
+    padding: 1rem;
+}
+
+.fi-section-has-header > .fi-section-content-ctn > .fi-section-content {
+    padding-top: 0;
+}
+
+.fi-ta-header-toolbar {
+    padding: 0.5rem 1rem;
+}
+
+.fi-ta-table :is(.fi-ta-header-cell, .fi-ta-selection-cell):first-child {
+    padding-inline-start: 1rem;
+}
+
+/* A row's first cell keeps 12px of its own inside, so it stands 4px in, and its words line up with the column's. */
+.fi-ta-table .fi-ta-cell:first-child:not(.fi-ta-selection-cell) {
+    padding-inline-start: 0.25rem;
+}
+
+.fi-ta-table :is(.fi-ta-cell, .fi-ta-header-cell, .fi-ta-actions-cell):last-child {
+    padding-inline-end: 1rem;
+}
+
+.fi-ta-empty-state-heading {
+    color: #c6c6c6;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+}
+
+.fi-section-header-heading,
+.fi-modal-heading {
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+}
+
+.fi-section-header-description,
+.fi-ta-empty-state-description,
+.fi-modal-description {
+    color: #c6c6c6;
+}
+
+/* An empty list says so where its rows would start. */
+.fi-ta-empty-state {
+    padding: 1rem;
+}
+
+.fi-ta-empty-state-content {
+    align-items: flex-start;
+    justify-items: start;
+    max-width: none;
+    margin-inline: 0;
+    text-align: start;
+}
+
+.fi-ta-empty-state-content > * {
+    margin-inline: 0;
+    text-align: start;
+}
+
+
+.fi-section-header > .fi-icon,
+.fi-section-header-icon,
+.fi-ta-empty-state-icon-bg,
+.fi-modal-icon-bg {
+    display: none;
+}
+
+/* A table, as the drawing's: on its box's fill, the column names in small gray print over a hairline, rows 40px tall
+   with a hairline between. */
+.fi-ta-header,
+.fi-ta-header-toolbar {
+    border: 0;
+}
+
+/* Under a table, only the way to its other pages, when it has them: no count, no choice of rows per page. */
+.fi-pagination-overview,
+.fi-pagination-records-per-page-select-ctn,
+.fi-pagination:not(:has(.fi-pagination-items)) {
+    display: none;
+}
+
+/* The list of servers, while someone's own is empty: in place of the rows, a box that says what to do next, with
+   land's main button, and the launch pad from the family's closing call beside it. */
+.lv-empty {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    background: #262626;
+}
+
+@media (min-width: 66rem) {
+    .lv-empty {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding: 2.5rem 2rem;
+    }
+}
+
+.lv-empty-title {
+    color: #f4f4f4;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 2.5rem;
+    letter-spacing: 0;
+}
+
+.lv-empty-text {
+    max-width: 28rem;
+    margin-top: 0.75rem;
+    color: #c6c6c6;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+}
+
+.lv-empty .lv-button {
+    margin-top: 2rem;
+}
+
+.lv-empty .lv-picture {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    background: none;
+}
+
+.lv-empty .lv-picture > svg {
+    width: min(100%, 20rem);
+    height: auto;
+}
+
+/* land's Button: orange, 56px tall, the label on the left in 16px semibold, the arrow on the right. */
+.lv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-width: 16rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.25rem;
+    background: #ff9c20;
+    color: #000000;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        background: #ff8d00;
+    }
+
+    &:active {
+        background: #cc6600;
+    }
+
+    &::after {
+        content: "";
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M1 9h18v2H1zM15 7h2v2h-2zM13 5h2v2h-2zM11 3h2v2h-2zM15 11h2v2h-2zM13 13h2v2h-2zM11 15h2v2h-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    }
+
+    &:hover::after {
+        transform: translateX(0.25rem);
+    }
+}
+
+/* The list of servers is searched from the header, as QuackVault is, and has no filter worth its room: the row that
+   held them goes. */
+.fi-panel-app .fi-resource-list-records-page .fi-ta-header-ctn {
+    display: none;
+}
+
+/* No search in the header for now. */
+.fi-topbar .fi-global-search-ctn,
+.fi-topbar .fi-global-search,
+.fi-topbar-end > :has(> [x-data*="globalSearchModal"]),
+.fi-topbar-end > :has(.fi-global-search-modal-trigger) {
+    display: none;
+}
+
+/* The search in the header: in its middle, as on QuackVault, 22rem wide on the layer's fill, with its key beside the
+   words. */
+@media (min-width: 66rem) {
+    .fi-topbar .fi-global-search {
+        position: absolute;
+        left: 50%;
+        width: 22rem;
+        transform: translateX(-50%);
+    }
+}
+
+.fi-topbar .fi-global-search-field {
+    width: 100%;
+
+    & .fi-input-wrp {
+        height: 3rem;
+        background: #262626;
+    }
+
+    & .fi-input-wrp-prefix {
+        display: flex;
+        padding-inline: 0.75rem 0;
+        color: #c6c6c6;
+    }
+
+    & .fi-input-wrp-prefix .fi-icon {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    & .fi-input {
+        padding-block: 0.75rem;
+        padding-inline-start: 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        letter-spacing: 0;
+    }
+
+    & .fi-input::placeholder {
+        color: #c6c6c6;
+    }
+
+    & .fi-input-wrp-suffix {
+        padding-inline-end: 1rem;
+        color: #a8a8a8;
+        font-family: var(--mono-font-family, "IBM Plex Mono"), monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.32px;
+    }
+}
+
+.fi-ta-table > thead > tr {
+    background: transparent;
+    border-bottom: 1px solid #393939;
+}
+
+.fi-ta-header-cell,
+.fi-ta-header-cell-sort-btn {
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.fi-ta-header-cell-sort-btn .fi-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+/* ---- A list's head ----------------------------------------------------------------------------------------------
+ * As the drawing's panel head and Carbon's data-table toolbar: one row, 48px tall, over a hairline. At its near end
+ * what the list is and how many it holds, and beside that its search, a well the row's height; at its far end its
+ * buttons in words, the full height of the row, the list's main one orange and flush with the box's edge. Under it,
+ * the width of the box, what a list shows there (Files' drop strip), and what acts on chosen rows while chosen. */
+
+.fi-ta-header-ctn:has(> .fi-ta-header) {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    border-bottom: 1px solid #393939;
+
+    & > .fi-ta-header,
+    & > .fi-ta-header-toolbar,
+    & > .fi-ta-header > div:first-child {
+        display: contents;
+    }
+
+    & .fi-ta-header-heading {
+        grid-area: 1 / 1;
+        align-self: center;
+        min-width: 0;
+        padding: 0.75rem 1rem;
+    }
+
+    & .fi-ta-header-toolbar > div:has(.fi-ta-search-field) {
+        display: flex;
+        grid-area: 1 / 2;
+        margin-inline-start: 0.5rem;
+        align-self: stretch;
+        margin: 0;
+    }
+
+    & .fi-ta-search-field {
+        display: flex;
+        width: 16rem;
+        height: 100%;
+
+        & .fi-input-wrp {
+            flex: 1;
+            height: 100%;
+            min-height: 3rem;
+            align-items: center;
+        }
+    }
+
+    & .fi-ta-header > .fi-ta-actions {
+        grid-area: 1 / 4;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0;
+
+        & .fi-btn {
+            height: 100%;
+            min-height: 3rem;
+            padding: 0 1rem;
+            border: 0;
+            box-shadow: none;
+        }
+
+        & .fi-btn.fi-color-gray {
+            background: transparent;
+            color: #f4f4f4;
+
+            &:hover {
+                background: #393939;
+            }
+        }
+
+        & .fi-btn.fi-color-primary {
+            min-width: 8rem;
+            padding-inline-end: 2rem;
+        }
+    }
+
+    & .fi-ta-header-description {
+        grid-area: 2 / 1 / 3 / -1;
+        padding: 0 1rem 1rem;
+    }
+
+    /* Where a list needs it, what its things are: a sentence or two under the row, the width of a line of reading.
+       (Files' drop strip stands in the same place, the box's width.) */
+    & .fi-ta-header-description:not(:has(.lv-drop)) {
+        max-width: 48rem;
+        margin-top: -0.25rem;
+        padding-bottom: 0.75rem;
+        color: #c6c6c6;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        letter-spacing: 0.16px;
+    }
+
+    /* Filter and Columns, beside the search: words the row's height, as the buttons at its far end. What a list is
+       filtered by shows under the row, so the count Filament puts on the button is left off. */
+    & :is(.fi-ta-filters-dropdown, .fi-ta-col-manager-dropdown) {
+        display: flex;
+
+        & .fi-dropdown-trigger {
+            display: flex;
+        }
+
+        & .fi-btn {
+            height: 100%;
+            min-height: 3rem;
+            padding: 0 1rem;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            color: #f4f4f4;
+
+            &:hover {
+                background: #393939;
+            }
+        }
+
+        & .fi-btn-badge-ctn {
+            display: none;
+        }
+    }
+
+    & .fi-ta-header-toolbar > .fi-ta-actions {
+        grid-area: 3 / 1 / 4 / -1;
+        min-height: 0;
+        margin: 0;
+        padding-inline: 1rem;
+    }
+}
+
+/* On a phone the row is stacked: what the list is and its count, then the search the box's width, then the buttons,
+   sharing the width and wrapping. In one row it was twice as wide as the box, which cut off all but its first
+   button (Files' Upload among them). */
+@media (max-width: 39.99rem) {
+    .fi-ta-header-ctn:has(> .fi-ta-header) {
+        grid-template-columns: minmax(0, 1fr);
+
+        & .fi-ta-header-heading {
+            grid-area: 1 / 1;
+        }
+
+        & .fi-ta-header-toolbar > div:has(.fi-ta-search-field) {
+            grid-area: 2 / 1;
+        }
+
+        & .fi-ta-search-field {
+            flex: 1;
+            width: auto;
+        }
+
+        & .fi-ta-header > .fi-ta-actions {
+            grid-area: 3 / 1;
+            flex-wrap: wrap;
+
+            & > * {
+                flex: 1 1 auto;
+            }
+
+            /* Each 48px tall, not the height of all their lines together. */
+            & .fi-btn {
+                height: auto;
+            }
+
+            & > div > .fi-btn {
+                width: 100%;
+            }
+        }
+
+        & .fi-ta-header-description {
+            grid-area: 4 / 1;
+            padding-top: 1rem;
+        }
+
+        & .fi-ta-header-toolbar > .fi-ta-actions {
+            grid-area: 5 / 1;
+        }
+    }
+}
+
+.fi-ta-header-heading {
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+}
+
+.fi-ta-table > tbody,
+.fi-ta-table > tbody > tr {
+    border-color: #393939;
+}
+
+.fi-ta-table > tbody > tr:hover {
+    background: #333333;
+}
+
+/* Tables are dense, as an application's: rows 40px tall. */
+.fi-ta-cell {
+    padding-block: 0;
+}
+
+.fi-ta-cell .fi-ta-text,
+.fi-ta-cell .fi-ta-text-item {
+    padding-block: 0.5rem;
+}
+
+.fi-ta-header-cell {
+    padding-block: 0.5rem;
+}
+
+/* A table's toolbar: its buttons in words, as ghost buttons side by side that take Layer 02 when pointed at, the
+   first one's words in line with the box's edge of text. */
+.fi-ta-header-toolbar > .fi-ta-actions {
+    gap: 0;
+}
+
+.fi-ta-header-toolbar .fi-ta-actions .fi-btn {
+    min-height: 2.5rem;
+    padding: 0.625rem 1rem;
+    background: transparent;
+    color: #f4f4f4;
+    box-shadow: none;
+
+    &:hover {
+        background: #393939;
+    }
+}
+
+.fi-ta-header-toolbar .fi-icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #c6c6c6;
+
+    &:hover {
+        background: #393939;
+        color: #f4f4f4;
+    }
+}
+
+/* What an activity was done to (a file, a backup) in Plex Mono, as on the Files page, at the weight of the words round
+   it; when it happened, gray. */
+.fi-ta-cell-event .fi-ta-text-item :is(b, strong) {
+    font-family: var(--mono-font-family, "IBM Plex Mono"), monospace;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.fi-ta-cell-timestamp .fi-ta-text-item {
+    color: #a8a8a8;
+}
+
+/* Under a table's head, its search first, at the near end, 22rem wide; what acts on chosen rows after it. */
+.fi-ta-header-toolbar {
+    justify-content: flex-start;
+
+    & > div:has(.fi-ta-search-field) {
+        order: -1;
+    }
+
+    & .fi-ta-search-field {
+        width: min(22rem, 100%);
+    }
+}
+
+.fi-ta-header-toolbar:not(:has(> .fi-ta-actions > *)) > .fi-ta-actions {
+    display: none;
+}
+
+/* A row's actions in words (Words::rows): gray, lit and underlined when pointed at; Delete red then. */
+.fi-ta-row .fi-ta-actions .fi-link {
+    color: #c6c6c6;
+    text-decoration: none;
+
+    &:hover {
+        color: #f4f4f4;
+        text-decoration: underline;
+    }
+
+    &.fi-color-danger:hover {
+        color: #fa4d56;
+    }
+}
+
+/* Words side by side, 16px apart, so "Export" and "Replicate" read as two. */
+.fi-ta-row .fi-ta-actions:has(> .fi-ac-link-action) {
+    column-gap: 1rem !important;
+}
+
+/* The action a row's click opens has no button of its own (Words::rows). */
+.lv-by-row {
+    display: none !important;
+}
+
+/* A row's own actions: gray pictures that light when pointed at, the bin red. Where the whole row opens what it is,
+   the picture that opens it too goes. */
+.fi-ta-row .fi-ta-actions {
+    gap: 0;
+
+    & .fi-icon-btn {
+        color: #c6c6c6;
+
+        &:hover {
+            background: #393939;
+            color: #f4f4f4;
+        }
+    }
+
+    & .fi-icon-btn.fi-color-danger:hover {
+        color: #fa4d56;
+    }
+}
+
+.fi-ta-row.fi-clickable .fi-ta-actions > a.fi-icon-btn {
+    display: none;
+}
+
+/* Text in Plex Mono (file names, addresses) is not tracked: its letters are spaced by the face. */
+.fi-font-mono,
+.lv-mono {
+    letter-spacing: 0;
+}
+
+/* Files: the folder's path at the head, each step a link that lights when pointed at, then how many items it holds,
+   in small gray print. A row's sizes and times are gray, as the drawing's. */
+.lv-files-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+}
+
+.lv-path {
+    overflow-wrap: anywhere;
+
+    & > a {
+        color: #c6c6c6;
+        transition: color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+        &:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    }
+
+    & > :last-child {
+        color: #f4f4f4;
+    }
+}
+
+/* An open file's head reads as the list's: the path in regular weight, the syntax a narrow choice under it. */
+.fi-section-header-heading:has(.lv-files-head) {
+    font-weight: 400;
+}
+
+.fi-section:has(.lv-files-head) .fi-fo-select {
+    max-width: 16rem;
+}
+
+/* Files' names in 13px Plex Mono, as the drawing's rows, and its size and time in narrow columns at the far end. */
+.fi-resource-files .fi-ta-cell-name .fi-ta-text-item {
+    font-size: 0.8125rem;
+}
+
+/* Files' drop strip, as the drawing's: a dashed frame the width of the box, its words centred, lit when pointed at. */
+.lv-drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 3rem;
+    margin-top: 0;
+    border: 1px dashed #a8a8a8;
+    background: rgb(255 255 255 / 0.04);
+    color: #c6c6c6;
+    font-family: var(--font-family, "IBM Plex Sans"), sans-serif;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16px;
+    cursor: pointer;
+    transition: border-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9), color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        border-color: #f4f4f4;
+        color: #f4f4f4;
+    }
+}
+
+/* Files dragged over the page: the window is the drop strip, its dashed frame lit, 16px in from the window's edge over
+   the page dimmed, and in its middle what dropping does and where the files go. It comes and goes in 70ms. */
+.lv-drop-window {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    padding: 1rem;
+    background: rgb(22 22 22 / 0.88);
+}
+
+.lv-drop-frame {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px dashed #f4f4f4;
+    background: rgb(255 255 255 / 0.04);
+    text-align: center;
+}
+
+.lv-drop-words {
+    color: #f4f4f4;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 2rem;
+    letter-spacing: 0;
+}
+
+.lv-drop-folder {
+    color: #c6c6c6;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lv-drop-window {
+        transition: none !important;
+    }
+}
+
+/* A folder's count has its room before its list has loaded, enough for "1,234 items", so the search beside it stays. */
+.lv-items {
+    min-width: 4.5rem;
+}
+
+/* Kept on one line: on a phone, "20 items" broke after the number, and the head grew two lines as the list came in. */
+.lv-count {
+    white-space: nowrap;
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    letter-spacing: 0.32px;
+}
+
+.fi-resource-files .fi-ta-cell:is(.fi-ta-cell-size, .fi-ta-cell-modified-at) .fi-ta-text-item {
+    color: #a8a8a8;
+}
+
+/* Tabs: words only, in a row along the top of their box, 40px tall; the one shown takes the page's fill, opening onto
+   what it shows. */
+.fi-tabs,
+.fi-tabs.fi-contained {
+    justify-content: flex-start;
+    gap: 0;
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fi-tabs-item {
+    height: 2.5rem;
+    padding-inline: 1rem;
+    font-weight: 400;
+
+    & > .fi-icon {
+        display: none;
+    }
+
+    &:hover {
+        background: #333333;
+    }
+
+    &.fi-active {
+        background: #161616;
+
+        & .fi-tabs-item-label {
+            color: #f4f4f4;
+        }
+    }
+}
+
+/* A row of tabs wider than its box scrolls sideways, as one row, rather than running off its edge. */
+.fi-tabs {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.fi-tabs-item-label {
+    color: #c6c6c6;
+    font-weight: 400;
+}
+
+/* The lists of servers are rows in the list down the left ("Your servers", "Shared with you"); the page keeps Pelican's
+   tabs only to know which list is open. */
+.fi-panel-app .fi-resource-list-records-page .fi-sc-tabs {
+    display: none;
+}
+
+/* Tabs down the left, as the profile's sections: a list on the page beside the box of the one open, marked as the rail
+   marks the page the reader is on. */
+.fi-sc-tabs.fi-contained.fi-vertical {
+    gap: 0;
+    background: transparent;
+}
+
+.fi-sc-tabs.fi-vertical > .fi-tabs {
+    flex: none;
+    width: 12.25rem;
+    margin-inline-end: 1rem;
+}
+
+/* Sections whose list is the one down the left (the profile's): the page shows only the open one. */
+.lv-sections > .fi-tabs {
+    display: none;
+}
+
+.fi-sc-tabs.fi-vertical > .fi-sc-tabs-tab {
+    flex: 1;
+    min-width: 0;
+    background: #262626;
+}
+
+.fi-tabs.fi-vertical .fi-tabs-item {
+    justify-content: flex-start;
+    width: 100%;
+    padding-inline: 1.25rem;
+
+    &:hover {
+        background: #262626;
+    }
+
+    &.fi-active {
+        background: #262626;
+        box-shadow: inset 1px 0 0 #ff9c20;
+    }
+}
+
+.fi-tabs-item.fi-active .fi-tabs-item-label {
+    color: #f4f4f4;
+}
+
+/* ---- Buttons -----------------------------------------------------------------------------------------------------
+ * As in the drawing: 40px tall, the label on the left in 14px with room after it. Orange with black text is the main
+ * action; a white outline the second, and a button with no colour of its own is that. Each colour is its 500 step,
+ * one darker when pointed at and two when pressed. A label needs no picture beside it. */
+
+.fi-btn {
+    justify-content: flex-start;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.625rem 3rem 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+    text-align: start;
+    box-shadow: none;
+}
+
+.fi-btn.fi-size-xs,
+.fi-btn.fi-size-sm {
+    min-height: 2rem;
+    padding: 0.375rem 2rem 0.375rem 0.75rem;
+}
+
+.fi-btn:not([aria-label]) > .fi-icon:not(.fi-loading-indicator) {
+    display: none;
+}
+
+/* A button at work, from the click until its request is answered (Livewire marks it fi-disabled, without the disabled
+   of a button that is out of use): it keeps its pressed fill, as design.md's Pressed, and its label where it was. A
+   spinner coming in before the label pushed the label aside, and the quieter fill of a button out of use made the
+   press look refused. */
+.fi-btn:not([aria-label]) > .fi-loading-indicator {
+    display: none;
+}
+
+.fi-btn.fi-disabled:not([disabled]) {
+    cursor: progress;
+    opacity: 1;
+}
+
+.fi-btn.fi-color:not(.fi-outlined):not(label):not([aria-pressed]).fi-disabled:not([disabled]) {
+    background-color: var(--color-700);
+    color: var(--dark-text);
+}
+
+.fi-btn:is(.fi-outlined, .fi-color-gray, :not(.fi-color)).fi-disabled:not([disabled]) {
+    background: rgb(255 255 255 / 0.2);
+    color: #f4f4f4;
+}
+
+.fi-btn.fi-color:not(.fi-outlined):not(label):not([aria-pressed]) {
+    --dark-bg: var(--color-500);
+    --dark-hover-bg: var(--color-600);
+    --dark-text: #ffffff;
+    --dark-hover-text: #ffffff;
+
+    &:not(.fi-disabled):not([disabled]):active {
+        background-color: var(--color-700);
+    }
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):not(label):not([aria-pressed]) {
+    --dark-text: #000000;
+    --dark-hover-text: #000000;
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):focus-visible {
+    box-shadow: inset 0 0 0 3px #161616;
+}
+
+.fi-btn.fi-outlined,
+.fi-btn.fi-color-gray,
+.fi-btn:not(.fi-color) {
+    background: transparent;
+    color: #f4f4f4;
+    box-shadow: inset 0 0 0 1px #f4f4f4;
+
+    &:hover {
+        background: rgb(255 255 255 / 0.1);
+    }
+
+    &:active {
+        background: rgb(255 255 255 / 0.2);
+    }
+}
+
+/* Buttons that hold only an icon: square, filled while pointed at. */
+.fi-icon-btn:hover {
+    background: #393939;
+}
+
+/* ---- Links -------------------------------------------------------------------------------------------------------
+ * Underlined, in the link colour, so they read as links without an icon. */
+
+.fi-link {
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    & > .fi-icon {
+        display: none;
+    }
+}
+
+.fi-link:not(.fi-color-danger) {
+    color: #78a9ff;
+
+    &:hover {
+        color: #a6c8ff;
+    }
+}
+
+/* ---- Fields ------------------------------------------------------------------------------------------------------
+ * A field is a fill, 40px tall, a step off what it sits on: the page's own inside a box, the layer's on the page and
+ * in the header. Focused, a 1px gray line inside its edge, enough to find the caret by and no more; wrong, a 2px red
+ * one. Its label is 12px over it. A picture before the value says nothing the label does not. */
+
+/* On the admin side some forms have no box (a backup host's, a database host's first step): their fields stand on the
+   page itself, so they take the layer's fill, a step off the page, as fields in the header do. */
+.fi-panel-admin .fi-main .fi-input-wrp:not(:is(.fi-section, .fi-sc-tabs, .fi-sc-wizard, .fi-modal-window, .fi-ta-ctn, .fi-fo-repeater) .fi-input-wrp) {
+    background: #262626;
+}
+
+.fi-input-wrp {
+    background: #161616;
+    box-shadow: none;
+
+    &:focus-within {
+        box-shadow: inset 0 0 0 1px #8d8d8d;
+    }
+
+    /* The field's edge says it has focus; the text inside it draws no ring of its own. */
+    & :is(input, textarea, select):focus-visible {
+        outline: none;
+    }
+
+    &.fi-invalid,
+    &.fi-invalid:focus-within {
+        box-shadow: inset 0 0 0 2px #fa4d56;
+    }
+}
+
+.fi-input,
+select.fi-select-input,
+.fi-select-input-btn {
+    padding-block: 0.625rem;
+    padding-inline-start: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+div.fi-select-input {
+    padding: 0;
+}
+
+.fi-input {
+    padding-inline-end: 1rem;
+}
+
+/* A field the browser filled in keeps the page's colours: no browser tint over it. */
+.fi-input:-webkit-autofill,
+.fi-input:-webkit-autofill:hover,
+.fi-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f4f4f4;
+    caret-color: #f4f4f4;
+    box-shadow: 0 0 0 100rem #262626 inset;
+    transition: background-color 9999s;
+}
+
+:is(.fi-section, .fi-sc-tabs, .fi-ta-ctn, .fi-modal-window) .fi-input:-webkit-autofill {
+    box-shadow: 0 0 0 100rem #161616 inset;
+}
+
+.fi-input:autofill {
+    filter: none;
+}
+
+.fi-input-wrp-prefix:not(:has(> :not(.fi-icon))),
+.fi-input-wrp-prefix > .fi-icon {
+    display: none;
+}
+
+/* A field straight on the page, outside any box (the startup page's), takes the layer's fill, as in the header. */
+.fi-panel-server .fi-page-content .fi-input-wrp:not(:is(.fi-section, .fi-modal-window, .fi-ta-ctn, .fi-fieldset, .fi-sc-tabs) .fi-input-wrp) {
+    background: #262626;
+}
+
+/* A server's startup variables stand on the page with the fields over them, at the same edge, not in a box of their
+   own and a box each inside that: the further down, the further in, otherwise. */
+.fi-panel-server .fi-section:has(.fi-fo-repeater) {
+    background: transparent;
+    box-shadow: none;
+
+    & > .fi-section-header,
+    & > .fi-section-content-ctn > .fi-section-content {
+        padding-inline: 0;
+    }
+
+    & .fi-input-wrp {
+        background: #262626;
+    }
+}
+
+.fi-fo-repeater-item-content {
+    padding: 0;
+}
+
+.fi-panel-server .fi-section:has(.fi-fo-repeater) .fi-fo-repeater-item {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+/* A startup command reads as code: Plex Mono. */
+.fi-fo-textarea:has(textarea[readonly]) textarea {
+    font-family: var(--mono-font-family, "IBM Plex Mono"), monospace;
+    letter-spacing: 0;
+}
+
+/* A group of fields: its title in small print over them, with no line round it. */
+.fi-fieldset {
+    padding: 0;
+    border: 0;
+
+    & > legend {
+        margin-bottom: 1rem;
+        margin-inline: 0;
+        padding: 0;
+        color: #f4f4f4;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+    }
+}
+
+/* A server's size, as the list of servers shows its gauges: each figure's name in 12px gray over it, six to a row
+   where there is room. */
+.lv-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+
+    & dt {
+        color: #a8a8a8;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        letter-spacing: 0.32px;
+    }
+
+    & dd {
+        margin: 0.25rem 0 0;
+        color: #f4f4f4;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+}
+
+/* What a schedule comes to (Schedules::facts): "Runs Every day at 04:00", "After that 18:00, Tomorrow, 00:00", each
+   longer than a server's figures, so four to a row at most. */
+.lv-facts.lv-facts-wide {
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+/* A cron line, a command, a path: values, in Plex Mono, as the design's code and values are. */
+.lv-cron {
+    font-family: var(--mono-font-family, "IBM Plex Mono"), monospace;
+    letter-spacing: 0;
+}
+
+/* Words that copy themselves when clicked (copy.blade.php): as the words round them, dotted under while pointed at,
+   then "Copied" in green beside them for a moment. */
+.lv-copy {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: copy;
+
+    &:hover > span:first-child {
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+    }
+}
+
+.lv-copied {
+    color: #42be65;
+    font-family: var(--font-family, "IBM Plex Sans"), sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.32px;
+}
+
+/* A figure that warns: yellow. */
+.lv-warning {
+    color: #f1c21b;
+}
+
+/* Small print under a page's boxes: a server's ID, node and UUID. */
+.lv-small-print,
+.lv-small-print * {
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    letter-spacing: 0.32px;
+}
+
+/* A page's own buttons in its head (Startup's Reinstall), sized and placed as the console's power buttons: 136px wide,
+   40px tall, the label on the left, on the layer's fill. */
+.fi-panel-server .fi-header-actions-ctn > .fi-ac > .fi-btn {
+    justify-content: flex-start;
+    min-width: 8.5rem;
+    min-height: 2.5rem;
+    padding: 0.625rem 1rem 0.625rem 0.75rem;
+    border: 0;
+    background: #393939;
+    color: #f4f4f4;
+    box-shadow: none;
+
+    &:hover {
+        background: #4c4c4c;
+    }
+
+    /* A page's main button among them (a new webhook's Create) is orange, as everywhere. */
+    &.fi-color-primary {
+        background: #ff9c20;
+        color: #161616;
+
+        &:hover {
+            background: #ff8d00;
+        }
+    }
+}
+
+/* A count in a group's title, such as how many of a role's permissions in a group are given: a small gray figure
+   after the name, as in the list of pages, not an orange pill. */
+.fi-section-header .fi-badge.fi-badge {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: #a8a8a8;
+    font-size: 0.75rem;
+}
+
+/* A group's title with a link beside it ("Size  Change size"): the link in regular weight, light blue. */
+.lv-legend {
+    display: inline-flex;
+    gap: 1rem;
+    align-items: baseline;
+}
+
+.lv-legend-link {
+    color: #78a9ff;
+    font-size: 0.875rem;
+    font-weight: 400;
+
+    &:hover {
+        color: #a6c8ff;
+        text-decoration: underline;
+    }
+}
+
+/* A switch as the drawing's: green with a white knob when on, gray when off. */
+.fi-toggle {
+    border-radius: 9999px;
+    box-shadow: none;
+
+    &.fi-toggle-on {
+        background: #198038;
+    }
+
+    &.fi-toggle-off {
+        background: #6f6f6f;
+    }
+
+    & > span,
+    & > span > span {
+        border-radius: 9999px;
+    }
+}
+
+.fi-input-wrp-prefix,
+.fi-input-wrp-suffix {
+    border: 0;
+    background: transparent;
+}
+
+.fi-fo-field-label-content,
+.fi-in-entry-label {
+    color: #c6c6c6;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.fi-fo-field-label-required-mark {
+    color: #a8a8a8;
+    font-weight: 400;
+}
+
+.fi-fo-field-wrp-hint,
+.fi-fo-field-wrp-hint .fi-link,
+.fi-fo-field-wrp-helper-text,
+.fi-fo-field-wrp-error-message {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.fi-fo-field-wrp-error-message {
+    color: #fa4d56;
+}
+
+/* A tick box: a 1px light square, filled orange with a dark tick when on, so ticked and not tell apart at a glance.
+   Its words are body text. */
+.fi-checkbox-input {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px #c6c6c6;
+
+    &:checked {
+        background-color: #ff9c20;
+        box-shadow: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 11.2 3.6 8.3l1-1 1.9 1.9 4.9-4.9 1 1z' fill='%23161616'/%3E%3C/svg%3E");
+    }
+}
+
+.fi-fo-field-label:has(.fi-checkbox-input) .fi-fo-field-label-content {
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+}
+
+/* ---- A server's page --------------------------------------------------------------------------------------------
+ * Its power buttons as the drawing's, longer: fills 136px wide with the label on the left. Start is blue where it is the one
+ * to press and a quieter blue while the server runs; Restart is gray; Stop, and Kill while stopping, red. */
+
+.fi-panel-server .fi-header-actions-ctn .fi-btn-group {
+    gap: 0.375rem;
+    box-shadow: none;
+
+    & > .fi-btn {
+        justify-content: flex-start;
+        min-width: 8.5rem;
+        min-height: 2.5rem;
+        padding: 0.625rem 1rem 0.625rem 0.75rem;
+        border: 0;
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 400;
+        box-shadow: none;
+        opacity: 1;
+    }
+
+    & > .fi-btn:nth-child(1) {
+        background: #0f62fe;
+
+        &:hover {
+            background: #0050e6;
+        }
+
+        &.fi-disabled,
+        &[disabled] {
+            background: #1b3d7d;
+            color: #c6c6c6;
+        }
+    }
+
+    & > .fi-btn:nth-child(2) {
+        background: #6f6f6f;
+
+        &:hover {
+            background: #5e5e5e;
+        }
+    }
+
+    & > .fi-btn:nth-child(3) {
+        background: #da1e28;
+
+        &:hover {
+            background: #b81921;
+        }
+    }
+
+    & > .fi-btn:is(:nth-child(2), :nth-child(3)):is(.fi-disabled, [disabled]) {
+        background: #393939;
+        color: #c6c6c6;
+    }
+
+    /* Pressed, until the node has the word: each its own colour a step darker, as Carbon's buttons are pressed, with
+       its label white, not the gray of a button out of use. */
+    & > .fi-btn.fi-disabled:not([disabled]) {
+        color: #ffffff;
+    }
+
+    & > .fi-btn:nth-child(1).fi-disabled:not([disabled]) {
+        background: #002d9c;
+    }
+
+    & > .fi-btn:nth-child(2).fi-disabled:not([disabled]) {
+        background: #525252;
+    }
+
+    & > .fi-btn:nth-child(3).fi-disabled:not([disabled]) {
+        background: #750e13;
+    }
+}
+
+/* On a phone, under the head, the three share its width: at 136px each they came to 420px, and Stop ran off the edge. */
+@media (max-width: 39.99rem) {
+    .fi-panel-server .fi-header-actions-ctn .fi-btn-group {
+        display: flex;
+        width: 100%;
+
+        & > .fi-btn {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+    }
+}
+
+/* The server's head, as the drawing's, in the header row with its buttons. The boxes Pelican shows on the console
+   (name, state, address, CPU, memory, disk) say again what the head and the gauges say, so they go. */
+.fi-panel-server .fi-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.fi-panel-server .fi-header > div:first-child {
+    min-width: 0;
+}
+
+.lv-server-head .lv-server-name {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+}
+
+/* The server's name in its head opens the list of the others, for someone with more than one: each by its name and
+   address, the one open marked as the list down the left marks its page. */
+.lv-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: -0.5rem;
+    padding-inline: 0.5rem 0.25rem;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    & > svg {
+        color: #a8a8a8;
+    }
+
+    &:hover,
+    [aria-expanded="true"] > & {
+        background: #262626;
+    }
+}
+
+.lv-switch-item {
+    display: flex;
+    flex-direction: column;
+
+    & > .lv-mono {
+        color: #a8a8a8;
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+}
+
+.fi-dropdown-list-item.lv-switch-here {
+    background: #262626;
+    box-shadow: inset 1px 0 0 #ff9c20;
+}
+
+/* ---- The list of servers --------------------------------------------------------------------------------------
+ * Each server a box on the page, as the drawing's server head over its gauges: the name and its state, the address
+ * and uptime in small print, and CPU, memory and disk as a figure over a 6px meter, cyan, then yellow from 70 % and
+ * red from 90 %. The box takes the lighter fill while pointed at, and opens the server. */
+
+.fi-panel-app .fi-resource-list-records-page .fi-ta-ctn,
+.fi-panel-app .fi-resource-list-records-page .fi-ta-content-ctn,
+.fi-panel-app .fi-resource-list-records-page .fi-ta-content {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fi-panel-app .fi-resource-list-records-page :is(.fi-ta-content-grid, .fi-ta-content) {
+    gap: 1rem;
+    padding: 0;
+}
+
+.fi-panel-app .fi-resource-list-records-page :is(.fi-ta-record, .fi-ta-record-content-ctn, .fi-ta-record-content) {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.lv-server {
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: #262626;
+    cursor: pointer;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        background: #333333;
+    }
+}
+
+.lv-server-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.875rem;
+    color: #f4f4f4;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+}
+
+/* A state: a dot in its colour, then its word. */
+.lv-state {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: #c6c6c6;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+
+    &::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #8d8d8d;
+    }
+}
+
+.lv-state-success::before {
+    background: #42be65;
+}
+
+.lv-state-warning::before {
+    background: #f1c21b;
+}
+
+.lv-state-danger::before {
+    background: #fa4d56;
+}
+
+.lv-state-primary::before {
+    background: #ff9c20;
+}
+
+.lv-state-info::before {
+    background: #4589ff;
+}
+
+.lv-server-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 0.25rem;
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.lv-mono {
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.lv-server-description {
+    margin-top: 0.75rem;
+    color: #c6c6c6;
+}
+
+.lv-gauges {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.lv-gauge {
+    display: grid;
+    gap: 0.125rem;
+}
+
+.lv-gauge-label {
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.lv-gauge-value {
+    color: #f4f4f4;
+    white-space: nowrap;
+}
+
+.lv-meter {
+    display: block;
+    height: 0.375rem;
+    margin-top: 0.5rem;
+    background: #525252;
+
+    & > span {
+        display: block;
+        height: 100%;
+        background: #33b1ff;
+    }
+}
+
+.lv-meter-warning > span {
+    background: #f1c21b;
+}
+
+.lv-meter-danger > span {
+    background: #fa4d56;
+}
+
+/* The graphs as the drawing's gauges: the name in small print, the reading under it, and for two lines, a dot in each
+   line's colour before its reading. */
+.fi-wi-chart .fi-section-header-heading {
+    display: grid;
+    gap: 0.125rem;
+    color: #a8a8a8;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+}
+
+.fi-wi-chart .lv-reading,
+#server-network-heading,
+#server-disk-io-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+
+    & > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    & i {
+        width: 0.4375rem;
+        height: 0.4375rem;
+        border-radius: 50%;
+    }
+}
+
+/* ---- The console ------------------------------------------------------------------------------------------------
+ * As in the drawing: the server's output on near-black in Plex Mono, square, and the prompt a strip of the layer's
+ * fill along its foot, what is typed in line with the output above. (Its colours and type are set in the console's
+ * own view.) */
+
+/* Its full height from the first frame: the strip of copy and download, then 29 lines of 28px and the padding, what
+   xterm makes of it. Opened from another page in the list, the console's own script and styles come after the page is
+   swapped in, and until then the box was 24px tall, the graphs under it jumping down 840px once it had opened. Set
+   here, the box holds still and xterm's fit puts in it as many lines as it holds. */
+.console-wrapper #terminal {
+    box-sizing: border-box;
+    height: 51.5rem;
+    overflow: hidden;
+    padding: 0 1rem 0.75rem;
+    border-radius: 0;
+    background: #0b0b0b;
+}
+
+/* Copy and download, in words at the end of a strip across the console's top, in its near-black: with the lines they
+   copy, the strip's full height, each lit a step lighter while pointed at, as the buttons in a list's head. */
+.lv-console-tools {
+    display: flex;
+    justify-content: flex-end;
+    height: 2.5rem;
+    background: #0b0b0b;
+
+    /* "Copied", just before the button that did it. */
+    & > .lv-done {
+        align-self: center;
+        margin-inline: 0.75rem 0.25rem;
+    }
+}
+
+.lv-console-tool {
+    padding-inline: 1rem;
+    background: transparent;
+    color: #c6c6c6;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 0.875rem;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        background: #262626;
+        color: #f4f4f4;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: -2px;
+    }
+}
+
+.console-wrapper .xterm .xterm-rows > div {
+    padding: 0;
+}
+
+.lv-prompt {
+    display: flex;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    background: #262626;
+    color: #c6c6c6;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+
+    /* Typing in it: the focus outline around the whole strip, inside its edge. */
+    &:focus-within {
+        outline: 2px solid #ffffff;
+        outline-offset: -2px;
+    }
+}
+
+/* The strip shows the focus; the text inside it draws no ring of its own. */
+.lv-prompt .lv-prompt-input:focus-visible {
+    outline: none;
+}
+
+.lv-prompt-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f4f4f4;
+    font: inherit;
+    outline: none;
+    box-shadow: none;
+}
+
+/* ---- Menus -------------------------------------------------------------------------------------------------------
+ * A solid layer under the item that opens it, rows 40px tall that take Layer 02 when pointed at, and words, not
+ * pictures. */
+
+.fi-dropdown-panel {
+    background: #262626;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+.fi-dropdown-list {
+    padding: 0;
+}
+
+.fi-dropdown-list + .fi-dropdown-list {
+    border-top: 1px solid #393939;
+}
+
+.fi-dropdown-list-item {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+
+    &:hover,
+    &:focus-visible {
+        background: #393939;
+    }
+
+    & > .fi-icon {
+        display: none;
+    }
+}
+
+/* The account menu, as quack.host's: 16rem wide, flush under the header's far end, rows 64px tall with what each is
+   for in small print and its key on the right. */
+.fi-dropdown-panel:has(.lv-menu-item) {
+    margin-top: -0.5rem;
+    box-shadow: none;
+
+    & > *,
+    & .fi-dropdown-list + .fi-dropdown-list {
+        border: 0;
+    }
+
+    & .fi-dropdown-list-item {
+        align-items: center;
+        min-height: 4rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    & .fi-dropdown-list-item-label {
+        display: block;
+        width: 100%;
+    }
+}
+
+.lv-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    color: #f4f4f4;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0;
+}
+
+.lv-menu-name,
+.lv-menu-does {
+    display: block;
+}
+
+.lv-menu-does,
+.lv-menu-item kbd {
+    color: #a8a8a8;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+}
+
+.lv-menu-item kbd {
+    flex: none;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.32px;
+}
+
+/* ---- Choices, hints, switches and steps --------------------------------------------------------------------------
+ * The admin side's forms, mostly. A choice between a few options is Carbon's content switcher: the options touching,
+ * each 40px tall with a strong line round it, the one chosen white with dark words, as Carbon marks a selection.
+ * Orange stays for what is pressed to act, and a colour per option (Pelican paints "Writable" yellow and "User
+ * Mountable" green) says nothing the words do not. */
+
+.fi-fo-toggle-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 !important;
+}
+
+.fi-fo-toggle-buttons .fi-fo-toggle-buttons-btn-ctn {
+    display: flex;
+    margin: 0 0 -1px -1px;
+
+    &:first-child {
+        margin-inline-start: 0;
+    }
+
+    & > .fi-btn {
+        min-height: 2.5rem;
+        padding: 0 1rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: inset 0 0 0 1px #6f6f6f;
+        color: #c6c6c6;
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0.16px;
+        transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+        &:hover {
+            background: #333333;
+            color: #f4f4f4;
+        }
+    }
+
+    & > .fi-fo-toggle-buttons-input:checked + .fi-btn {
+        position: relative;
+        background: #f4f4f4;
+        box-shadow: inset 0 0 0 1px #f4f4f4;
+        color: #161616;
+    }
+
+    & > .fi-fo-toggle-buttons-input:focus-visible + .fi-btn {
+        outline: 2px solid #ffffff;
+        outline-offset: -4px;
+    }
+}
+
+/* A field's hint, such as "Set by APP_NAME in the server environment", on its own line under the label in 12px gray,
+   not squeezed beside it; a "?" that opens more stays beside the label, gray, as small print is. */
+.fi-fo-field-label-ctn:has(> .fi-sc .fi-sc-text) {
+    flex-wrap: wrap;
+    row-gap: 0.125rem;
+
+    & > .fi-sc:has(.fi-sc-text) {
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+
+    & .fi-sc-text {
+        color: #a8a8a8;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        letter-spacing: 0.32px;
+    }
+}
+
+.fi-fo-field-label-ctn .fi-sc-icon.fi-color-primary {
+    color: #a8a8a8;
+}
+
+/* A switch says on or off by where its knob is and its fill, green when on, as Carbon's toggle; the tick and the cross
+   inside the knob say it again. */
+.fi-toggle .fi-icon {
+    display: none;
+}
+
+/* A wizard's steps as Carbon's progress indicator: in a row, each a 2px rule over its number and name, the rule orange
+   up to the step the reader is on and gray after it; no pictures, no circles, no chevrons between. */
+.fi-sc-wizard-header {
+    display: flex;
+    gap: 0.25rem;
+    padding: 1rem 1rem 0;
+    border: 0;
+    counter-reset: lv-step;
+
+    & .fi-sc-wizard-header-step {
+        flex: 1;
+        min-width: 0;
+        counter-increment: lv-step;
+    }
+
+    & .fi-sc-wizard-header-step-btn {
+        display: flex;
+        width: 100%;
+        height: auto;
+        padding: 0.625rem 0 1rem;
+        box-shadow: inset 0 2px 0 #525252;
+        text-align: start;
+    }
+
+    & .fi-sc-wizard-header-step-icon-ctn,
+    & .fi-sc-wizard-header-step-separator {
+        display: none;
+    }
+
+    & .fi-sc-wizard-header-step-label {
+        color: #c6c6c6;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.25rem;
+        letter-spacing: 0.16px;
+
+        &::before {
+            content: counter(lv-step) "  ";
+            color: #a8a8a8;
+            font-family: "IBM Plex Mono", monospace;
+            white-space: pre;
+        }
+    }
+
+    & .fi-sc-wizard-header-step:is(.fi-active, .fi-completed) .fi-sc-wizard-header-step-btn {
+        box-shadow: inset 0 2px 0 #ff9c20;
+    }
+
+    & .fi-sc-wizard-header-step.fi-active .fi-sc-wizard-header-step-label {
+        color: #f4f4f4;
+    }
+}
+
+/* Its Back and Next, which Pelican draws as arrows: their own words, the ones they carry for screen readers, Next
+   orange as a page's main button is, Back gray words beside it. */
+.fi-sc-wizard-footer .fi-icon-btn {
+    width: auto;
+    min-width: 6rem;
+    height: 3rem;
+    padding: 0 1rem;
+    border-radius: 0;
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    letter-spacing: 0.16px;
+
+    & > .fi-icon:not(.fi-loading-indicator) {
+        display: none;
+    }
+
+    &::after {
+        content: attr(aria-label);
+    }
+
+    &:hover {
+        background: #393939;
+    }
+
+    &.fi-color-primary {
+        justify-content: flex-start;
+        min-width: 8rem;
+        background: #ff9c20;
+        color: #161616;
+
+        &:hover {
+            background: #ff8d00;
+        }
+    }
+}
+
+/* ---- Health ------------------------------------------------------------------------------------------------------
+ * The panel's checks on itself as one list (health.blade.php): a head as every list's, the line under it, then a row
+ * a check, 48px, its name, its state as a tag and what it found in three columns, a hairline between. */
+
+.lv-health {
+    background: #262626;
+}
+
+/* The page's own refresh, a picture over the box, is the head's "Check now" instead. */
+.fi-page:has(.lv-health) .fi-header {
+    display: none;
+}
+
+.lv-health-top {
+    border-bottom: 1px solid #393939;
+}
+
+.lv-health-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+    min-height: 3rem;
+    padding-inline-start: 1rem;
+
+    & h2 {
+        color: #f4f4f4;
+        font-size: 0.875rem;
+        line-height: 1.5rem;
+    }
+}
+
+.lv-health-stale {
+    color: #f1c21b;
+}
+
+.lv-health-check {
+    align-self: stretch;
+    margin-inline-start: auto;
+    padding: 0 1rem;
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    letter-spacing: 0.16px;
+    transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+
+    &:hover {
+        background: #393939;
+    }
+
+    &:disabled {
+        color: #8d8d8d;
+    }
+}
+
+.lv-health-about {
+    max-width: 48rem;
+    margin-top: -0.25rem;
+    padding: 0 1rem 0.75rem;
+    color: #c6c6c6;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+}
+
+.lv-health-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.6875rem 1rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+
+    & + .lv-health-row {
+        border-top: 1px solid #393939;
+    }
+}
+
+.lv-health-name {
+    color: #f4f4f4;
+}
+
+/* The dashboard's rows (needs-you.blade.php): what is wrong, and at the far end the way to put it right, in words as a
+   row's actions are. */
+.lv-needs-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    color: #f4f4f4;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+
+    & + .lv-needs-row {
+        border-top: 1px solid #393939;
+    }
+
+    & > a {
+        color: #c6c6c6;
+
+        &:hover {
+            color: #f4f4f4;
+            text-decoration: underline;
+        }
+    }
+}
+
+/* With nothing under it, the dashboard's box ends at its head. */
+.lv-health-top:last-child {
+    border-bottom: 0;
+}
+
+.lv-health-found {
+    color: #c6c6c6;
+}
+
+@media (max-width: 41.99rem) {
+    .lv-health-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        & .lv-health-found {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+/* ---- Tags and people ---------------------------------------------------------------------------------------------
+ * land's Tag: a small pill, 12px, in gray unless it says a state. A person is GooseQuack on gold. */
+
+.fi-badge {
+    min-height: 1.5rem;
+    padding-inline: 0.5rem;
+    border-radius: 9999px;
+    background: #525252;
+    color: #f4f4f4;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: 0.32px;
+    box-shadow: none;
+
+    & > .fi-icon {
+        display: none;
+    }
+}
+
+.fi-badge.fi-color-primary {
+    background: #ff9c20;
+    color: #161616;
+}
+
+/* In a list, Pelican tags names and kinds in its main colour (a backup host's "wings", a node's name, "Root Admin"):
+   they say no state, so they are gray, and orange is left to the list's main button. */
+.fi-ta .fi-badge.fi-color-primary {
+    background: #525252;
+    color: #f4f4f4;
+}
+
+.fi-badge.fi-color-success {
+    background: #0e6027;
+    color: #a7f0ba;
+}
+
+.fi-badge.fi-color-info {
+    background: #0043ce;
+    color: #d0e2ff;
+}
+
+.fi-badge.fi-color-danger {
+    background: #a2191f;
+    color: #ffd7d9;
+}
+
+.fi-badge.fi-color-warning {
+    background: #684e00;
+    color: #fddc69;
+}
+
+/* A count is no tag, as in the drawing: a small gray figure after the name, in the list of pages and on a tab. */
+.fi-sidebar-item .fi-badge,
+.fi-tabs-item .fi-badge {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: #a8a8a8;
+    font-size: 0.75rem;
+}
+
+/* A count of things that are wrong, such as Health's failing checks, in the error red. */
+.fi-sidebar-item .fi-badge.fi-color-danger {
+    color: #fa4d56;
+}
+
+.fi-avatar,
+.fi-ta-image img,
+.fi-body img.rounded-full {
+    border-radius: 0;
+}
+
+/* ---- The login page ----------------------------------------------------------------------------------------------
+ * The door in from the family's sites, at their scale: quack.host's header, the title at display size close under it
+ * and the form at the page's margin with no box round it, 16px fields 48px tall and land's Button, 56px with the
+ * arrow. From 1056px a picture fills the other half on QuackPlane's tone, as the picture beside quack.host's
+ * headline. */
+
+.fi-simple-layout {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    justify-items: stretch;
+    min-height: 100dvh;
+}
+
+.lv-bar {
+    grid-column: 1 / -1;
+    background: #161616;
+}
+
+/* Edge to edge, as the strip over the list once logged in: the goose and the name against the window's left edge,
+   the way home and Log in against its right, at every width. */
+.lv-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    height: 3rem;
+}
+
+.lv-bar-end {
+    display: flex;
+}
+
+/* Log in, as on quack.host: the words and the goose on blue, whose bill opens while pointed at or with its menu open;
+   the menu under it, 16rem wide, flush under the header's far end. */
+.lv-login {
+    position: relative;
+    display: flex;
+}
+
+.lv-login .lv-account {
+    gap: 0.75rem;
+    padding-inline: 0.5rem;
+}
+
+@media (min-width: 42rem) {
+    .lv-login .lv-account {
+        padding-inline-start: 0.75rem;
+    }
+}
+
+.lv-account[aria-expanded="true"] {
+    background: #262626;
+}
+
+.lv-upper {
+    transition: transform 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.lv-account:hover .lv-upper,
+.lv-account:focus-visible .lv-upper,
+.lv-account[aria-expanded="true"] .lv-upper {
+    transform: translateY(-1px);
+}
+
+.lv-login-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 40;
+    width: 16rem;
+    background: #262626;
+
+    & > a {
+        display: flex;
+        align-items: center;
+        min-height: 4rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    & > a:hover,
+    & > a:focus-visible {
+        background: #393939;
+    }
+}
+
+.fi-simple-main-ctn {
+    display: block;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    width: 100%;
+    padding: var(--lv-page-top) var(--lv-margin) 5rem;
+}
+
+.fi-simple-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.fi-simple-page-content {
+    gap: 2.5rem;
+}
+
+/* The title may run wider than the form under it, which keeps to 26rem. */
+.fi-simple-page-content > :not(.fi-simple-header) {
+    max-width: 26rem;
+}
+
+.fi-simple-header {
+    align-items: flex-start;
+    text-align: start;
+
+    & > * {
+        text-align: start;
+    }
+
+    & > .fi-logo {
+        display: none;
+    }
+}
+
+.fi-simple-header-heading {
+    color: #f4f4f4;
+    font-size: 2.625rem;
+    font-weight: 300;
+    line-height: 1.19;
+    letter-spacing: 0;
+}
+
+@media (min-width: 66rem) {
+    .fi-simple-header-heading {
+        font-size: 3.375rem;
+    }
+}
+
+@media (min-width: 82rem) {
+    .fi-simple-header-heading {
+        font-size: 3.75rem;
+        line-height: 1.17;
+    }
+}
+
+@media (min-width: 99rem) {
+    .fi-simple-header-heading {
+        font-size: 4.75rem;
+        line-height: 1.13;
+    }
+}
+
+.fi-simple-header-subheading {
+    margin-top: 1.5rem;
+    color: #c6c6c6;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.fi-simple-layout {
+    letter-spacing: 0;
+
+    & .fi-input-wrp {
+        background: #262626;
+    }
+
+    & .fi-input,
+    & select.fi-select-input,
+    & .fi-select-input-btn {
+        padding-block: 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    & .fi-fo-field-label-content,
+    & .fi-fo-field-wrp-hint,
+    & .fi-fo-field-wrp-hint .fi-link,
+    & .fi-fo-field-wrp-error-message {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        letter-spacing: 0.16px;
+    }
+
+    & .fi-fo-field-label:has(.fi-checkbox-input) .fi-fo-field-label-content {
+        font-size: 1rem;
+        line-height: 1.5rem;
+        letter-spacing: 0;
+    }
+
+    & form .fi-ac {
+        gap: 1rem;
+    }
+
+    & form .fi-ac {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    & form .fi-ac > .fi-link {
+        align-self: flex-start;
+        margin-top: 0.5rem;
+    }
+
+    & .fi-simple-header-subheading {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    & form .fi-btn {
+        justify-content: space-between;
+        gap: 2rem;
+        min-height: 3.5rem;
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.5rem;
+        letter-spacing: 0;
+    }
+
+    & form .fi-btn::after {
+        content: "";
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M1 9h18v2H1zM15 7h2v2h-2zM13 5h2v2h-2zM11 3h2v2h-2zM15 11h2v2h-2zM13 13h2v2h-2zM11 15h2v2h-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+    }
+
+    & form .fi-btn:hover::after {
+        transform: translateX(0.25rem);
+    }
+}
+
+.lv-picture {
+    display: none;
+}
+
+@media (min-width: 66rem) {
+    .fi-simple-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .lv-picture {
+        display: flex;
+        grid-column: 2;
+        grid-row: 2;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem;
+        background: #003a6d;
+    }
+
+    .lv-picture > svg {
+        width: min(100%, 26rem);
+        height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0s !important;
+    }
+}
+
+/* A graph's line down the moment under the pointer, 1px, light. */
+.lv-crosshair {
+    position: absolute;
+    width: 1px;
+    background: #8d8d8d;
+    pointer-events: none;
+}
+
+/* In a dialog, a group of buttons beside a field stands level with the field, under its label's line; and tabs' contents
+   start at the dialog's edge of text, as everything else in it. */
+.fi-modal-window .fi-sc-actions {
+    margin-top: 1.75rem;
+}
+
+.fi-modal-window .fi-sc-tabs-tab {
+    padding-inline: 0;
+}
+
+/* A dialog's title starts at its edge of text: the picture Pelican sets beside it is not drawn, nor its room kept. */
+.fi-modal-icon-ctn {
+    display: none;
+}
+
+/* A dialog's title and words start at its left edge, as text does everywhere here. Filament centres them in a dialog
+   that asks to be sure (Kill, Delete), and moves the title in by the close button's width to keep it in the middle. */
+.fi-modal-window.fi-align-center .fi-modal-header {
+    align-items: stretch;
+    text-align: start;
+}
+
+.fi-modal-window.fi-align-center :is(.fi-modal-heading, .fi-modal-eyebrow) {
+    margin-inline-start: 0;
+}
+
+/* Its buttons share its width, as Filament has them where there is room, but each keeps its words whole: buttons whose
+   words do not fit beside each other go on to a row of their own. Filament cut them off at an equal share. */
+@container (min-width: 24rem) {
+    .fi-modal-footer.fi-align-center .fi-modal-footer-actions {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        & > * {
+            flex: 1 1 0;
+            min-width: max-content;
+        }
+    }
+}
+
+/* A button's words stay on one line. */
+.fi-btn {
+    white-space: nowrap;
+}
+
+/* ---- Toasts ------------------------------------------------------------------------------------------------------
+ * Carbon's: at the bottom right, a flat card on Layer 02, 22rem wide, its kind a 3px edge on the left (green done,
+ * red failed, yellow warning, blue to know), the title in regular weight over the body in gray; no round picture. */
+
+.fi-no-notification {
+    width: 22rem;
+    max-width: calc(100vw - 2rem);
+    border-radius: 0;
+    background: #393939;
+    box-shadow: inset 3px 0 0 #8d8d8d, 0 2px 6px rgb(0 0 0 / 0.3);
+
+    &.fi-status-success {
+        box-shadow: inset 3px 0 0 #42be65, 0 2px 6px rgb(0 0 0 / 0.3);
+    }
+
+    &.fi-status-danger {
+        box-shadow: inset 3px 0 0 #fa4d56, 0 2px 6px rgb(0 0 0 / 0.3);
+    }
+
+    &.fi-status-warning {
+        box-shadow: inset 3px 0 0 #f1c21b, 0 2px 6px rgb(0 0 0 / 0.3);
+    }
+
+    &.fi-status-info {
+        box-shadow: inset 3px 0 0 #4589ff, 0 2px 6px rgb(0 0 0 / 0.3);
+    }
+
+    & > .fi-icon,
+    & .fi-no-notification-icon {
+        display: none;
+    }
+
+    & .fi-no-notification-title {
+        color: #f4f4f4;
+        font-size: 0.875rem;
+        font-weight: 400;
+    }
+
+    & .fi-no-notification-body {
+        color: #c6c6c6;
+        font-size: 0.875rem;
+    }
+}
+
+/* What a click did, said where it was done (confirm.blade.php): a green tick and the words, beside a box's title or at
+   the end of the field that saved, fading after a moment. The toast it would have been is not shown. */
+.lv-done {
+    margin-inline-start: 0.75rem;
+    color: #42be65;
+    font-family: var(--font-family, "IBM Plex Sans"), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.32px;
+    transition: opacity 400ms ease;
+
+    &::before {
+        content: "\2713\00a0";
+    }
+}
+
+.lv-done-in {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.fi-input-wrp:has(> .lv-done-in) {
+    position: relative;
+}
+
+.lv-done-gone {
+    opacity: 0;
+}
+
+.fi-no-notification.lv-said {
+    display: none;
+}
+
+/* A support PIN (SupportPin), in two groups of three, easier to copy by eye, in Plex Mono, as the design's values are. The
+   account's own, on its Account page, at the size of a box title, to be read off at a glance, as tall as the Show
+   button it takes the place of, so nothing under it moves. */
+.lv-pin {
+    font-family: var(--mono-font-family, "IBM Plex Mono"), monospace;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.lv-pin-own {
+    display: inline-block;
+    font-size: 1.25rem;
+    line-height: 2.5rem;
+    color: #f4f4f4;
+}
+
+/* A person's support PINs on their admin page: a structured list, each column's name in 12px gray over it, rows parted
+   by a hairline and no fill. A row is 36px with its line, which takes its pixel from the row's padding. */
+.lv-pins {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.16px;
+    text-align: left;
+
+    & th {
+        padding: 0 1rem 0.25rem 0;
+        color: #a8a8a8;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1rem;
+        letter-spacing: 0.32px;
+    }
+
+    & td {
+        padding: 7px 1rem 8px 0;
+        border-top: 1px solid #393939;
+        color: #c6c6c6;
+    }
+
+    & td.lv-pin {
+        color: #f4f4f4;
+    }
+}
+
+/* A field whose one button is at its end, as the support PIN's Check: the button the field's full height and flush
+   with its right edge, as a list's main button fills its head, where Filament floats a smaller one inside the field. */
+.fi-input-wrp.lv-field-button {
+    & .fi-input-wrp-suffix {
+        align-self: stretch;
+        padding: 0;
+    }
+
+    & .fi-input-wrp-actions,
+    & .fi-input-wrp-actions .fi-btn {
+        height: 100%;
+    }
+}
