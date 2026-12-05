@@ -4,6 +4,8 @@ namespace QuackHost\Livery\Pages;
 
 use App\Filament\Pages\Auth\Login as PelicanLogin;
 use Filament\Actions\Action;
+use Filament\Facades\Filament;
+use Filament\Notifications\NotificationMailbox;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Component;
 use Illuminate\Contracts\Support\Htmlable;
@@ -13,9 +15,25 @@ use Illuminate\Contracts\Support\Htmlable;
  * fields are needed, so neither is marked. The main action comes straight under the fields, a passkey, which Pelican
  * offers over HTTPS, is the second action under it, and the way to a new password is a link under both, not squeezed
  * onto the password's label.
+ *
+ * Where password login is off and one account provider is the only way in (QuackHost's account, at login.quack.host),
+ * the page sends the browser straight to it, which sends it back logged in: nobody is asked which way to log in, or has
+ * to know there is more than one site. The page stays only when the provider came back with a problem, which it shows
+ * over one button to try again.
  */
 class Login extends PelicanLogin
 {
+    public function mount(): void
+    {
+        parent::mount();
+
+        $provider = $this->onlyWayIn();
+        $problem = app(NotificationMailbox::class)->hasPublishedNotifications();
+        if ($provider && !$problem && !Filament::auth()->check()) {
+            $this->redirect(route('auth.oauth.redirect', ['driver' => $provider]));
+        }
+    }
+
     public function getTitle(): string|Htmlable
     {
         return 'Log in';
@@ -45,13 +63,32 @@ class Login extends PelicanLogin
         return Actions::make([])->hidden();
     }
 
+    /** With one way in, its button is the page's one action, and says what it does, not the provider's name. */
+    protected function getOAuthFormComponent(): Component
+    {
+        $provider = $this->onlyWayIn();
+
+        if (!$provider) {
+            return parent::getOAuthFormComponent();
+        }
+
+        return Actions::make([
+            Action::make("oauth_$provider")->label('Log in')->url(route('auth.oauth.redirect', ['driver' => $provider], false)),
+        ])->fullWidth();
+    }
+
     protected function getAuthenticateFormAction(): Action
     {
         return parent::getAuthenticateFormAction()->label('Log in');
     }
 
+    /** Without password login there is no password here to log in with or forget, and a passkey is the provider's. */
     protected function getFormActions(): array
     {
+        if (config('auth.disable_password_login', false)) {
+            return [];
+        }
+
         return [
             ...parent::getFormActions(),
             Action::make('passkey')
@@ -67,5 +104,13 @@ class Login extends PelicanLogin
                 ->url(fn () => filament()->getRequestPasswordResetUrl())
                 ->visible(fn () => filament()->hasPasswordReset()),
         ];
+    }
+
+    /** The provider everyone logs in through, when password login is off and it is the only one; otherwise none. */
+    private function onlyWayIn(): ?string
+    {
+        $enabled = $this->oauthService->getEnabled();
+
+        return config('auth.disable_password_login', false) && count($enabled) === 1 ? reset($enabled)->getId() : null;
     }
 }

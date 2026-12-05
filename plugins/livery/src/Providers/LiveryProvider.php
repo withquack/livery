@@ -30,6 +30,7 @@ use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Auth\Http\Responses\Contracts\LogoutResponse;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -46,6 +47,7 @@ use GuzzleHttp\Utils;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Auth\Events\Authenticated;
 use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -117,6 +119,19 @@ class LiveryProvider extends ServiceProvider
         $this->app->bind(AdminListEggs::class, AdminEggs::class);
         $this->app->bind(AdminListPlugins::class, AdminPlugins::class);
         $this->app->bind(AdminListLogs::class, AdminLogs::class);
+
+        // Logged out, the browser goes where the panel's config says (config/livery.php): the account's own log out, at
+        // the provider the login page sends everyone to, so the next visit asks for the password again instead of
+        // logging straight back in. Without it, Pelican's login page, as Filament does it.
+        $this->app->bind(LogoutResponse::class, fn () => new class implements LogoutResponse
+        {
+            public function toResponse($request): RedirectResponse
+            {
+                return config('livery.logout_url')
+                    ? redirect()->away(config('livery.logout_url'))
+                    : redirect()->to(Filament::hasLogin() ? Filament::getLoginUrl() : Filament::getUrl());
+            }
+        });
 
         // What the console offers when a server prints a line it knows: Pelican's, and a player turned away by the
         // whitelist (Features.php).
