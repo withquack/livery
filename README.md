@@ -1,9 +1,6 @@
-Developed by [Pelican], and hosted on [Fly.io].
+Built for [Pelican]: QuackPlane's theme and pages.
 
-The paint shop where ducks and geese at [QuackHost] try on QuackPlane's colours before it flies.
-
-Pelican is an open-source panel for running game servers. livery is QuackPlane's panel code, which Pelican wears: its theme and its pages.
+The paint shop where ducks and geese at [QuackHost] try on the plane's colours before it flies.
 
 [Pelican]: https://pelican.dev
-[Fly.io]: https://fly.io
 [QuackHost]: https://quack.host
